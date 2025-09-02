@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Dashboard Interativo</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        .chart-container {
+            width: 45%;
+            background-color: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Mini Dashboard Interativo</h1>
+    <div class="dashboard">
+        <div class="chart-container">
+            <canvas id="vendasMes"></canvas>
+        </div>
+        <div class="chart-container">
+            <canvas id="vendasCategoria"></canvas>
+        </div>
+    </div>
+
+    <script>
+        // Dados de exemplo
+        const vendasPorMes = {
+            labels: ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun"],
+            datasets: [{
+                label: "Vendas em R$",
+                data: [1200, 1900, 3000, 2500, 2200, 2800],
+                backgroundColor: "rgba(54, 162, 235, 0.6)",
+                borderColor: "rgba(54, 162, 235, 1)",
+                borderWidth: 1
+            }]
+        };
+
+        const configVendasMes = {
+            type: 'bar',
+            data: vendasPorMes,
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'top' },
+                    title: { display: true, text: 'Vendas por Mês' }
+                },
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        };
+
+        const vendasCategoria = {
+            labels: ["Eletrônicos", "Roupas", "Alimentos", "Livros"],
+            datasets: [{
+                label: "Vendas em R$",
+                data: [5000, 3000, 2000, 1000],
+                backgroundColor: [
+                    "rgba(255, 99, 132, 0.6)",
+                    "rgba(54, 162, 235, 0.6)",
+                    "rgba(255, 206, 86, 0.6)",
+                    "rgba(75, 192, 192, 0.6)"
+                ],
+                borderColor: [
+                    "rgba(255, 99, 132, 1)",
+                    "rgba(54, 162, 235, 1)",
+                    "rgba(255, 206, 86, 1)",
+                    "rgba(75, 192, 192, 1)"
+                ],
+                borderWidth: 1
+            }]
+        };
+
+        const configVendasCategoria = {
+            type: 'pie',
+            data: vendasCategoria,
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    title: { display: true, text: 'Vendas por Categoria' }
+                }
+            }
+        };
+
+        // Renderizando os gráficos
+        new Chart(document.getElementById('vendasMes'), configVendasMes);
+        new Chart(document.getElementById('vendasCategoria'), configVendasCategoria);
+    </script>
+
+</body>
+</html>
