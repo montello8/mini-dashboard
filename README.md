@@ -53,7 +53,7 @@ Copiar código
 
 ## 📷 Screenshot
 
-![Dashboard Screenshot](screenshot.png)  
+![Mini Dashboard](Captura.png) 
 *(Adicione uma captura de tela real do dashboard aqui)*
 
 ---
